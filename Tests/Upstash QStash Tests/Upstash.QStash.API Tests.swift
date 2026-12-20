@@ -73,7 +73,7 @@ struct `Upstash.QStash.API Tests` {
         #expect(Upstash.QStash.Delay("5x") == nil)
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `a client over an answer gets what the implementation gives, a refusal with its status included`() async throws {
         let implementation = Upstash.QStash.API(
             messages: Upstash.QStash.Messages(
