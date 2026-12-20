@@ -2,6 +2,7 @@ import Byte
 import HTTP
 import HTTP_Router
 import HTTP_Router_Interface
+import IANA_Media_Types
 import IETF_RFC_9110
 import Interface
 import JSON
@@ -42,7 +43,7 @@ struct `Upstash.QStash.API Tests` {
             retries: Upstash.QStash.Retries(2),
             delay: Upstash.QStash.Delay(seconds: 5400),
             notBefore: nil,
-            type: "application/json",
+            type: .json,
             forward: [field("X-Customer", "c1")],
             options: [field("Telemetry-Sdk", "upstash-qstash-js@2"), field("Callback", "https://example.com/done")],
             body: bytes(#"{"hello":"world"}"#)

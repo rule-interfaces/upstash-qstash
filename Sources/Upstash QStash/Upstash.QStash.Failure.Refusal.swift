@@ -1,7 +1,7 @@
-import Byte
 public import Coder
 public import HTTP
 public import HTTP_Router
+import HTTP_Router_JSON
 public import IETF_RFC_9110
 import JSON
 public import Upstash
@@ -43,13 +43,6 @@ extension Upstash.QStash.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
-        do throws(JSON.Error) {
-            try Upstash.QStash.Error.coder.serialize(error, into: &text)
-        } catch {
-            throw .unprintable
-        }
-        buffer.headers.append(HTTP.Field(name: .contentType, value: .init(unchecked: "application/json")))
-        buffer.content = text.map(Byte.init(bitPattern:))
+        try HTTP.Reply.JSON(Upstash.QStash.Error.coder).serialize(error, into: &buffer)
     }
 }

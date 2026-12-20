@@ -10,13 +10,13 @@ extension Upstash.QStash.Messages.Publish: HTTP.Operation {
         .post
         "v2/publish"
         HTTP.Target.Rest<Upstash.QStash.Destination>()
-        HTTP.Header.Field<HTTP.Router.Request, Upstash.QStash.Method>.Optional(.init(unchecked: "Upstash-Method"))
-        HTTP.Header.Field<HTTP.Router.Request, Upstash.QStash.Retries>.Optional(.init(unchecked: "Upstash-Retries"))
-        HTTP.Header.Field<HTTP.Router.Request, Upstash.QStash.Delay>.Optional(.init(unchecked: "Upstash-Delay"))
-        HTTP.Header.Field<HTTP.Router.Request, Upstash.QStash.Moment>.Optional(.init(unchecked: "Upstash-Not-Before"))
-        HTTP.Header.Field<HTTP.Router.Request, Upstash.QStash.Media>.Optional(.contentType)
-        HTTP.Header.Fields(prefixed: "Upstash-Forward-")
-        HTTP.Header.Fields(prefixed: "Upstash-")
+        HTTP.Header.Field<HTTP.Router.Request, IETF.RFC.`9110`.Method>.Optional(Upstash.QStash.Header.method)
+        HTTP.Header.Field<HTTP.Router.Request, Upstash.QStash.Retries>.Optional(Upstash.QStash.Header.retries)
+        HTTP.Header.Field<HTTP.Router.Request, Upstash.QStash.Delay>.Optional(Upstash.QStash.Header.delay)
+        HTTP.Header.Field<HTTP.Router.Request, Upstash.QStash.Moment>.Optional(Upstash.QStash.Header.notBefore)
+        Upstash.QStash.Content()
+        HTTP.Header.Fields(prefixed: Upstash.QStash.Header.forwarding)
+        HTTP.Header.Fields(prefixed: Upstash.QStash.Header.prefix)
         HTTP.Body.Bytes()
     }
 }

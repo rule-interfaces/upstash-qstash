@@ -11,11 +11,11 @@ extension Upstash.QStash {
         public protocol Interface {
             func publish(
                 destination: Upstash.QStash.Destination,
-                method: Upstash.QStash.Method?,
+                method: IETF.RFC.`9110`.Method?,
                 retries: Upstash.QStash.Retries?,
                 delay: Upstash.QStash.Delay?,
                 notBefore: Upstash.QStash.Moment?,
-                type: Upstash.QStash.Media?,
+                type: IETF.RFC.`9110`.MediaType?,
                 forward: [HTTP.Field],
                 options: [HTTP.Field],
                 body: [Byte]
