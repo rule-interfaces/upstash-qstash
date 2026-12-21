@@ -55,7 +55,6 @@ let package = Package(
                 .product(name: "IETF RFC 2104", package: "ietf-rfc-2104"),
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
                 .product(name: "NIST FIPS 180-4", package: "nist-fips-180-4"),
-                .product(name: "NIST FIPS 180-4 Digest", package: "nist-fips-180-4"),
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Cardinal", package: "cardinal"),
             ]
