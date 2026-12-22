@@ -7,6 +7,7 @@ import IETF_RFC_9110
 import Interface
 import JSON
 import Testing
+import Time
 import Upstash
 import Upstash_QStash
 
@@ -40,7 +41,7 @@ struct `Upstash.QStash.API Tests` {
         .publish(
             destination: "https://example.com/hook?a=b",
             method: .post,
-            retries: Upstash.QStash.Retries(2),
+            retries: 2,
             delay: Upstash.QStash.Delay(seconds: 5400),
             notBefore: nil,
             type: .json,
@@ -72,6 +73,37 @@ struct `Upstash.QStash.API Tests` {
         #expect(Upstash.QStash.Delay("10") == nil)
         #expect(Upstash.QStash.Delay("") == nil)
         #expect(Upstash.QStash.Delay("5x") == nil)
+    }
+
+    @Test
+    func `a moment is whole seconds from the Unix epoch on, and prints as it is read`() throws {
+        let moment = try #require(Upstash.QStash.Moment("1800000000"))
+        #expect(moment.instant == Time.Instant(secondsSinceUnixEpoch: 1_800_000_000))
+        #expect(moment.description == "1800000000")
+        #expect(Upstash.QStash.Moment("-1") == nil)
+        #expect(Upstash.QStash.Moment("soon") == nil)
+        #expect(try Upstash.QStash.Moment(Time.Instant(secondsSinceUnixEpoch: 1, nanosecondFraction: 1)) == nil)
+    }
+
+    @Test
+    func `retries and a moment are printed as numbers`() throws {
+        let call = Upstash.QStash.API.Call.messages(
+            .publish(
+                destination: "https://example.com/hook",
+                method: nil,
+                retries: 2,
+                delay: nil,
+                notBefore: Upstash.QStash.Moment("1800000000"),
+                type: nil,
+                forward: [],
+                options: [],
+                body: []
+            )
+        )
+        let request = try Upstash.QStash.API.router.request(for: call)
+        #expect(request.headers[Upstash.QStash.Header.retries].map(\.description) == ["2"])
+        #expect(request.headers[Upstash.QStash.Header.notBefore].map(\.description) == ["1800000000"])
+        #expect(try HTTP.Law.reads(call, with: Upstash.QStash.API.router))
     }
 
     @Test(.timeLimit(.minutes(1)))

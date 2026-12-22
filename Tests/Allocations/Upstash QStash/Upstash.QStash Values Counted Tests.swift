@@ -15,8 +15,7 @@
             keys: Upstash.QStash.Keys(get: { _ throws(Upstash.QStash.Failure) in throw .unreachable })
         )
 
-        static let moment = Upstash.QStash.Moment(1_800_000_000)
-        static let retries = Upstash.QStash.Retries(3)
+        static let moment = Upstash.QStash.Moment("1800000000")
 
         @Test
         func `API.served(_:) holds the API in its closure`() {
@@ -27,11 +26,6 @@
         @Test
         func `Moment.description prints its seconds`() {
             Self.record("Upstash.QStash.Moment.description", expected: 1) { Benchmark.consume(Self.moment?.description) }
-        }
-
-        @Test
-        func `Retries.description prints its count`() {
-            Self.record("Upstash.QStash.Retries.description", expected: 1) { Benchmark.consume(Self.retries?.description) }
         }
     }
 #endif

@@ -1,4 +1,5 @@
 public import Byte
+public import Cardinal
 public import HTTP
 public import HTTP_Router_Interface
 public import IETF_RFC_9110
@@ -12,7 +13,7 @@ extension Upstash.QStash {
             func publish(
                 destination: Upstash.QStash.Destination,
                 method: IETF.RFC.`9110`.Method?,
-                retries: Upstash.QStash.Retries?,
+                retries: Cardinal?,
                 delay: Upstash.QStash.Delay?,
                 notBefore: Upstash.QStash.Moment?,
                 type: IETF.RFC.`9110`.MediaType?,
