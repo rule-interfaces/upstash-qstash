@@ -113,4 +113,28 @@ struct `Upstash.QStash.API Tests` {
         #expect(text.contains(#""url":"https://example.com/hook""#))
         #expect(text.contains(#""maxRetries":3"#))
     }
+
+    struct Offline: Swift.Error {}
+
+    @Test(.timeLimit(.minutes(1)))
+    func `a client that gets no answer is unreachable, and one that gets no keys cannot read it`() async throws {
+        let offline = Upstash.QStash.API(sending: { _ in throw Offline() })
+        await #expect(throws: Upstash.QStash.Failure.unreachable) { try await offline.keys.get() }
+        let garbled = Upstash.QStash.API(sending: { _ in HTTP.Router.Response(status: .ok, content: Self.bytes("{")) })
+        await #expect(throws: Upstash.QStash.Failure.unreadable) { try await garbled.keys.get() }
+    }
+
+    @Test
+    func `a moment reads a count of seconds, and none before the epoch`() {
+        #expect(Upstash.QStash.Moment("1800000000") == Upstash.QStash.Moment(1_800_000_000))
+        #expect(Upstash.QStash.Moment("1800000000")?.description == "1800000000")
+        #expect(Upstash.QStash.Moment(-1) == nil)
+        #expect(Upstash.QStash.Moment("soon") == nil)
+    }
+
+    @Test
+    func `a signing key from text is the key written as a literal`() {
+        let text = "sig_a"
+        #expect(Upstash.QStash.Signature.Key(text) == "sig_a")
+    }
 }
