@@ -1,3 +1,4 @@
+import Cardinal
 public import HTTP
 import HTTP_Router
 public import HTTP_Router_Interface
@@ -11,7 +12,7 @@ extension Upstash.QStash.Messages.Publish: HTTP.Operation {
         "v2/publish"
         HTTP.Target.Rest<Upstash.QStash.Destination>()
         HTTP.Header.Field<HTTP.Router.Request, IETF.RFC.`9110`.Method>.Optional(Upstash.QStash.Header.method)
-        HTTP.Header.Field<HTTP.Router.Request, Upstash.QStash.Retries>.Optional(Upstash.QStash.Header.retries)
+        HTTP.Header.Field<HTTP.Router.Request, Cardinal>.Optional(Upstash.QStash.Header.retries)
         HTTP.Header.Field<HTTP.Router.Request, Upstash.QStash.Delay>.Optional(Upstash.QStash.Header.delay)
         HTTP.Header.Field<HTTP.Router.Request, Upstash.QStash.Moment>.Optional(Upstash.QStash.Header.notBefore)
         Upstash.QStash.Content()

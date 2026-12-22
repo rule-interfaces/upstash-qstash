@@ -7,6 +7,7 @@ import IETF_RFC_9110
 import Interface
 import JSON
 import Testing
+import Time
 import Upstash
 import Upstash_QStash
 
@@ -40,7 +41,7 @@ struct `Upstash.QStash.API Tests` {
         .publish(
             destination: "https://example.com/hook?a=b",
             method: .post,
-            retries: Upstash.QStash.Retries(2),
+            retries: 2,
             delay: Upstash.QStash.Delay(seconds: 5400),
             notBefore: nil,
             type: .json,
@@ -72,6 +73,37 @@ struct `Upstash.QStash.API Tests` {
         #expect(Upstash.QStash.Delay("10") == nil)
         #expect(Upstash.QStash.Delay("") == nil)
         #expect(Upstash.QStash.Delay("5x") == nil)
+    }
+
+    @Test
+    func `a moment is whole seconds from the Unix epoch on, and prints as it is read`() throws {
+        let moment = try #require(Upstash.QStash.Moment("1800000000"))
+        #expect(moment.instant == Time.Instant(secondsSinceUnixEpoch: 1_800_000_000))
+        #expect(moment.description == "1800000000")
+        #expect(Upstash.QStash.Moment("-1") == nil)
+        #expect(Upstash.QStash.Moment("soon") == nil)
+        #expect(try Upstash.QStash.Moment(Time.Instant(secondsSinceUnixEpoch: 1, nanosecondFraction: 1)) == nil)
+    }
+
+    @Test
+    func `retries and a moment are printed as numbers`() throws {
+        let call = Upstash.QStash.API.Call.messages(
+            .publish(
+                destination: "https://example.com/hook",
+                method: nil,
+                retries: 2,
+                delay: nil,
+                notBefore: Upstash.QStash.Moment("1800000000"),
+                type: nil,
+                forward: [],
+                options: [],
+                body: []
+            )
+        )
+        let request = try Upstash.QStash.API.router.request(for: call)
+        #expect(request.headers[Upstash.QStash.Header.retries].map(\.description) == ["2"])
+        #expect(request.headers[Upstash.QStash.Header.notBefore].map(\.description) == ["1800000000"])
+        #expect(try HTTP.Law.reads(call, with: Upstash.QStash.API.router))
     }
 
     @Test(.timeLimit(.minutes(1)))
@@ -112,5 +144,21 @@ struct `Upstash.QStash.API Tests` {
         #expect(text.contains(#""messageId":"msg_1""#))
         #expect(text.contains(#""url":"https://example.com/hook""#))
         #expect(text.contains(#""maxRetries":3"#))
+    }
+
+    struct Offline: Swift.Error {}
+
+    @Test(.timeLimit(.minutes(1)))
+    func `a client that gets no answer is unreachable, and one that gets no keys cannot read it`() async throws {
+        let offline = Upstash.QStash.API(sending: { _ in throw Offline() })
+        await #expect(throws: Upstash.QStash.Failure.unreachable) { try await offline.keys.get() }
+        let garbled = Upstash.QStash.API(sending: { _ in HTTP.Router.Response(status: .ok, content: Self.bytes("{")) })
+        await #expect(throws: Upstash.QStash.Failure.unreadable) { try await garbled.keys.get() }
+    }
+
+    @Test
+    func `a signing key from text is the key written as a literal`() {
+        let text = "sig_a"
+        #expect(Upstash.QStash.Signature.Key(text) == "sig_a")
     }
 }
