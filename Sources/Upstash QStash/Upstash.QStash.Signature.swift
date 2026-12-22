@@ -43,6 +43,6 @@ extension Upstash.QStash.Signature {
     private static let encodedDigestLength = 43
 
     public static func digest(of bytes: [Byte]) -> Swift.String {
-        NIST.FIPS.`180`.`4`.SHA256.digest(bytes).span.base64.url.encoded()
+        NIST.FIPS.`180-4`.SHA256.digest(bytes).span.base64.url.encoded()
     }
 }
