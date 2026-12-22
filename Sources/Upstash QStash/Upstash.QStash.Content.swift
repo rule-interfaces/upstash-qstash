@@ -20,7 +20,7 @@ extension Upstash.QStash.Content: Parsing, Serializing, Coding {
     public typealias Body = Never
 
     public borrowing func parse(_ input: inout HTTP.Router.Request) throws(HTTP.Router.Error) -> IETF.RFC.`9110`.MediaType? {
-        guard let field = input.headers[.contentType].first else { return nil }
+        guard let field = input.headers.first(where: { $0.name == .contentType })?.value else { return nil }
         let type: IETF.RFC.`9110`.MediaType
         do throws(IETF.RFC.`9110`.MediaType.Error) {
             type = try IETF.RFC.`9110`.MediaType(field.text)
