@@ -24,18 +24,18 @@
         }
 
         @Test
-        func `Failure.Refusal.parse(_:) reads the error of a refused call`() {
+        func `Failure.refusal reads the error of a refused call`() {
             // CEILING: the error holds its text.
-            Self.record("Upstash.QStash.Failure.Refusal.parse(_:)", expected: 1) {
+            Self.record("Upstash.QStash.Failure.refusal.parse(_:)", expected: 1) {
                 var response = Self.refused
                 do throws(HTTP.Router.Error) { Benchmark.consume(try Upstash.QStash.Failure.refusal.parse(&response)) } catch {}
             }
         }
 
         @Test
-        func `Failure.Refusal.serialize(_:into:) writes the error of a refused call`() {
+        func `Failure.refusal writes the error of a refused call`() {
             // CEILING: the error is written as text, copied to bytes, and the content type is added to the response's header fields.
-            Self.record("Upstash.QStash.Failure.Refusal.serialize(_:into:)", expected: 6) {
+            Self.record("Upstash.QStash.Failure.refusal.serialize(_:into:)", expected: 6) {
                 var response = HTTP.Router.Response(status: .ok)
                 do throws(HTTP.Router.Error) { try Upstash.QStash.Failure.refusal.serialize(Self.refusal, into: &response) } catch {}
                 Benchmark.consume(response)
