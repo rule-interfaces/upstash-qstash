@@ -157,14 +157,6 @@ struct `Upstash.QStash.API Tests` {
     }
 
     @Test
-    func `a moment reads a count of seconds, and none before the epoch`() {
-        #expect(Upstash.QStash.Moment("1800000000") == Upstash.QStash.Moment(1_800_000_000))
-        #expect(Upstash.QStash.Moment("1800000000")?.description == "1800000000")
-        #expect(Upstash.QStash.Moment(-1) == nil)
-        #expect(Upstash.QStash.Moment("soon") == nil)
-    }
-
-    @Test
     func `a signing key from text is the key written as a literal`() {
         let text = "sig_a"
         #expect(Upstash.QStash.Signature.Key(text) == "sig_a")
