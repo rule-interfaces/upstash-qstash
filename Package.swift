@@ -43,6 +43,7 @@ let package = Package(
                 .product(name: "HTTP Router", package: "http-router"),
                 .product(name: "HTTP Router Interface", package: "http-router"),
                 .product(name: "HTTP Router JSON", package: "http-router"),
+                .product(name: "HTTP Router Reply", package: "http-router"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "JSON Macros", package: "json"),
                 .product(name: "Coder", package: "coder"),
