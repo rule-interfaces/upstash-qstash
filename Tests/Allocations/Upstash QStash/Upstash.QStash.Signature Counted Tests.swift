@@ -31,9 +31,9 @@
 
         @Test
         func `Signature.init(_:key:) signs the claims`() {
-            // CEILING: the token is one string; the rest is the claims as JSON and as bytes, ietf-rfc-7519's encoded parts and signing input,
+            // CEILING: the token is one string; the rest is the claims as JSON and as bytes, ietf-rfc-7519's read header, encoded parts and signing input,
             // and the arrays that ietf-rfc-2104's HMAC takes, pads and returns.
-            Self.record("Upstash.QStash.Signature.init(_:key:)", expected: 12) {
+            Self.record("Upstash.QStash.Signature.init(_:key:)", expected: 15) {
                 Benchmark.consume(Upstash.QStash.Signature(Self.claims, key: "sig_current"))
             }
         }
