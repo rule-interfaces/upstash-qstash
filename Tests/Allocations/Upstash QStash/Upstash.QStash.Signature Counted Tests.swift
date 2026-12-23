@@ -1,6 +1,7 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Benchmark
     import Byte
+    import IETF_RFC_7519
     import Testing
     import Upstash
     import Upstash_QStash
@@ -8,12 +9,9 @@
     extension Allocations {
         static let posted: [Byte] = #"{"hello":"world"}"#.utf8.map(Byte.init(bitPattern:))
 
-        static let claims = Upstash.QStash.Signature.Claims(
-            destination: "https://example.com/hook",
-            body: posted,
-            moment: 1_800_000_000,
-            id: "msg_1"
-        )
+        static func claims() throws -> IETF.RFC.`7519`.JWT.Claims {
+            try Upstash.QStash.Signature.claims(destination: "https://example.com/hook", body: posted, moment: 1_800_000_000, id: "msg_1")
+        }
 
         @Test
         func `Signature.digest(of:) allocates its text`() {
@@ -21,20 +19,23 @@
         }
 
         @Test
-        func `Signature.Claims.init(destination:body:moment:id:) allocates the digest it holds`() {
-            Self.record("Upstash.QStash.Signature.Claims.init(destination:body:moment:id:)", expected: 1) {
-                Benchmark.consume(
-                    Upstash.QStash.Signature.Claims(destination: "https://example.com/hook", body: Self.posted, moment: 1_800_000_000, id: "msg_1")
-                )
+        func `Signature.claims(destination:body:moment:id:) allocates what the claims hold`() {
+            Self.record("Upstash.QStash.Signature.claims(destination:body:moment:id:)", expected: 1) {
+                do {
+                    Benchmark.consume(try Self.claims())
+                } catch {
+                    Issue.record("the claims are not made")
+                }
             }
         }
 
         @Test
-        func `Signature.init(_:key:) signs the claims`() {
+        func `Signature.init(_:key:) signs the claims`() throws {
             // CEILING: the token is one string; the rest is the claims as JSON and as bytes, ietf-rfc-7519's read header, encoded parts and signing input,
             // and the arrays that ietf-rfc-2104's HMAC takes, pads and returns.
+            let claims = try Self.claims()
             Self.record("Upstash.QStash.Signature.init(_:key:)", expected: 15) {
-                Benchmark.consume(Upstash.QStash.Signature(Self.claims, key: "sig_current"))
+                Benchmark.consume(Upstash.QStash.Signature(claims, key: "sig_current"))
             }
         }
     }

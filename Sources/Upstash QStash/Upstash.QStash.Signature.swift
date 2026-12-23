@@ -2,8 +2,7 @@ import ASCII
 public import Byte
 import IETF_RFC_2104
 import IETF_RFC_4648
-import IETF_RFC_7519
-import JSON
+public import IETF_RFC_7519
 import NIST_FIPS_180_4
 public import Upstash
 
@@ -11,17 +10,10 @@ extension Upstash.QStash {
     @frozen public struct Signature: Hashable, Sendable {
         public let token: Swift.String
 
-        public init?(_ claims: Upstash.QStash.Signature.Claims, key: Upstash.QStash.Signature.Key) {
-            var payload: [UInt8] = []
-            payload.reserveCapacity(Self.payloadCapacity)
-            do throws(JSON.Error) {
-                try Upstash.QStash.Signature.Claims.coder.serialize(claims, into: &payload)
-            } catch {
-                return nil
-            }
+        public init?(_ claims: IETF.RFC.`7519`.JWT.Claims, key: Upstash.QStash.Signature.Key) {
             let input: [Byte]
             do throws(IETF.RFC.`7519`.JWT.Error) {
-                input = try IETF.RFC.`7519`.JWT(header: Self.header, payload: payload.map(Byte.init(bitPattern:)), signature: []).signingInput
+                input = try IETF.RFC.`7519`.JWT(header: Self.header, payload: claims.bytes, signature: []).signingInput
             } catch {
                 return nil
             }
@@ -39,7 +31,6 @@ extension Upstash.QStash {
 extension Upstash.QStash.Signature {
     private static let header: [Byte] = #"{"alg":"HS256","typ":"JWT"}"#.utf8.map(Byte.init(bitPattern:))
 
-    private static let payloadCapacity = 512
     private static let encodedDigestLength = 43
 
     public static func digest(of bytes: [Byte]) -> Swift.String {

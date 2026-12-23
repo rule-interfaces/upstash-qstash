@@ -51,7 +51,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Upstash.QStash.Moment` (struct)
 - `Upstash.QStash.Published` (struct)
 - `Upstash.QStash.Signature` (struct)
-- `Upstash.QStash.Signature.Claims` (struct)
 - `Upstash.QStash.Signature.Key` (struct)
 - `Upstash.QStash.Signature.Keys` (struct)
 
