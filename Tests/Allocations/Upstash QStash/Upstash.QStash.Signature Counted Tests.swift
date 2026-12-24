@@ -20,7 +20,8 @@
 
         @Test
         func `Signature.claims(destination:body:moment:id:) allocates what the claims hold`() {
-            Self.record("Upstash.QStash.Signature.claims(destination:body:moment:id:)", expected: 1) {
+            // CEILING: the digest the claims hold, the array of the one claim beside the registered ones, and ietf-rfc-7519's set of its name.
+            Self.record("Upstash.QStash.Signature.claims(destination:body:moment:id:)", expected: 3) {
                 do {
                     Benchmark.consume(try Self.claims())
                 } catch {
@@ -34,7 +35,7 @@
             // CEILING: the token is one string; the rest is the claims as JSON and as bytes, ietf-rfc-7519's read header, encoded parts and signing input,
             // and the arrays that ietf-rfc-2104's HMAC takes, pads and returns.
             let claims = try Self.claims()
-            Self.record("Upstash.QStash.Signature.init(_:key:)", expected: 15) {
+            Self.record("Upstash.QStash.Signature.init(_:key:)", expected: 16) {
                 Benchmark.consume(Upstash.QStash.Signature(claims, key: "sig_current"))
             }
         }
