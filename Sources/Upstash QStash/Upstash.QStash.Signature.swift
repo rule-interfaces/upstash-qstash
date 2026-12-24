@@ -32,6 +32,6 @@ extension Upstash.QStash.Signature {
     }()
 
     public static func digest(of bytes: [Byte]) -> Swift.String {
-        NIST.FIPS.`180`.SHA256.digest(bytes).span.base64.url.encoded()
+        NIST.FIPS.`180`.SHA256.digest(bytes).span.base64.url.encoded(padding: .omitted)
     }
 }
