@@ -3,7 +3,7 @@ import IETF_RFC_4648
 import IETF_RFC_7515
 import IETF_RFC_7518
 public import IETF_RFC_7519
-import NIST_FIPS_180_4
+import NIST_FIPS_180
 public import Upstash
 
 extension Upstash.QStash {
@@ -32,6 +32,6 @@ extension Upstash.QStash.Signature {
     }()
 
     public static func digest(of bytes: [Byte]) -> Swift.String {
-        NIST.FIPS.`180-4`.SHA256.digest(bytes).span.base64.url.encoded()
+        NIST.FIPS.`180`.SHA256.digest(bytes).span.base64.url.encoded()
     }
 }
