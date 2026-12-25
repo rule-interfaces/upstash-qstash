@@ -34,6 +34,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/nist-fips-180", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/time", branch: "main"),
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
     ],
     targets: [
         .target(
@@ -62,6 +63,7 @@ let package = Package(
                 .product(name: "NIST FIPS 180", package: "nist-fips-180"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Time", package: "time"),
+                .product(name: "Product Macro", package: "product"),
             ]
         ),
         .testTarget(
