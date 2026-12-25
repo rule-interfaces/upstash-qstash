@@ -15,7 +15,7 @@ let package = Package(
         .library(name: "Upstash QStash", targets: ["Upstash QStash"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/upstash", branch: "main"),
+        .package(url: "https://github.com/rule-codes/upstash-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/http", branch: "main"),
         .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Interface", "JSON", "Either"]),
@@ -40,7 +40,7 @@ let package = Package(
         .target(
             name: "Upstash QStash",
             dependencies: [
-                .product(name: "Upstash", package: "upstash"),
+                .product(name: "Upstash", package: "upstash-publications"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
@@ -71,7 +71,7 @@ let package = Package(
             name: "Upstash QStash Tests",
             dependencies: [
                 .target(name: "Upstash QStash"),
-                .product(name: "Upstash", package: "upstash"),
+                .product(name: "Upstash", package: "upstash-publications"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
