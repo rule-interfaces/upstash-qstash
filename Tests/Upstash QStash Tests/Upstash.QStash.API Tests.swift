@@ -118,10 +118,10 @@ struct `Upstash.QStash.API Tests` {
                         destination: "https://example.com/hook",
                         method: "POST",
                         header: ["X-Customer": ["c1"]],
-                        body: "{}",
+                        body: Self.bytes("{}"),
                         maxRetries: 3,
-                        notBefore: 1000,
-                        createdAt: 1000
+                        notBefore: Time.Instant(secondsSinceUnixEpoch: 1),
+                        createdAt: Time.Instant(secondsSinceUnixEpoch: 1)
                     )
                 },
                 cancel: { _ throws(Upstash.QStash.Failure) in Upstash.QStash.Cancelled() }

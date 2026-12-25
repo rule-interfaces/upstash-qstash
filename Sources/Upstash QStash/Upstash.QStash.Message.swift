@@ -1,22 +1,19 @@
+public import Byte
 public import Cardinal
-import Coder_Macros
-public import JSON
-public import JSON_Macros
 import Product_Macro
+public import Time
 public import Upstash
 
 extension Upstash.QStash {
-    @Coded(nulls: .omitted)
     @Memberwise
-    @frozen public struct Message: JSON.Coded, Hashable, Sendable {
-        @Named("messageId") public var id: Upstash.QStash.Message.ID
-        @Named("url") public var destination: Upstash.QStash.Destination
+    @frozen public struct Message: Hashable, Sendable {
+        public var id: Upstash.QStash.Message.ID
+        public var destination: Upstash.QStash.Destination
         public var method: Swift.String
         public var header: [Swift.String: [Swift.String]] = [:]
-        public var body: Swift.String?
-        @Named("bodyBase64") public var base64: Swift.String? = nil
+        public var body: [Byte]
         public var maxRetries: Cardinal
-        public var notBefore: Swift.Int64
-        public var createdAt: Swift.Int64
+        public var notBefore: Time.Instant
+        public var createdAt: Time.Instant
     }
 }
