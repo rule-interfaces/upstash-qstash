@@ -3,7 +3,7 @@ public import IETF_RFC_9110
 public import Upstash
 
 extension Upstash.QStash {
-    @frozen public enum Header {}
+    public enum Header {}
 }
 
 extension Upstash.QStash.Header {
