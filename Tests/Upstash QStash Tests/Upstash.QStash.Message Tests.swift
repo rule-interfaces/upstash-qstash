@@ -45,4 +45,30 @@ struct `Upstash.QStash.Message Tests` {
         #expect(try Self.written(message) == text)
         #expect(try Upstash.QStash.Message.coder.parse(text) == message)
     }
+
+    @Test
+    func `a text without headers and body is a message with none`() throws {
+        let text =
+            #"{"messageId":"msg_1","url":"https://example.com/hook","method":"POST""# + Self.end
+        let message = try Upstash.QStash.Message.coder.parse(text)
+        #expect(message.header == [:])
+        #expect(message.body == [])
+    }
+
+    @Test
+    func `the value and the shape name the members the text has`() throws {
+        let message = try Self.message(body: [])
+        let value = try Upstash.QStash.Message.coder.json(message)
+        #expect(value.dictionary?["messageId"] == .string("msg_1"))
+        #expect(value.dictionary?["notBefore"] == .number(1_800_000_000_000))
+        guard case .object(let members) = Upstash.QStash.Message.coder.shape else {
+            Issue.record("the shape is no object")
+            return
+        }
+        #expect(
+            members.map(\.key) == [
+                "messageId", "url", "method", "header", "body", "bodyBase64", "maxRetries", "notBefore", "createdAt",
+            ]
+        )
+    }
 }

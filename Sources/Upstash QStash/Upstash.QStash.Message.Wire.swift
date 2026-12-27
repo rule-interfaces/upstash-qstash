@@ -14,9 +14,9 @@ extension Upstash.QStash.Message {
         @Named("messageId") var id: Upstash.QStash.Message.ID
         @Named("url") var destination: Upstash.QStash.Destination
         var method: Swift.String
-        var header: [Swift.String: [Swift.String]] = [:]
+        @Absent([:]) var header: [Swift.String: [Swift.String]]
         var body: Swift.String?
-        @Named("bodyBase64") var base64: IETF.RFC.`4648`.Base64.Bytes? = nil
+        @Named("bodyBase64") var base64: IETF.RFC.`4648`.Base64.Bytes?
         var maxRetries: Cardinal
         var notBefore: Swift.Int64
         var createdAt: Swift.Int64
