@@ -6,7 +6,7 @@ public import Upstash
 
 extension Upstash.QStash {
     @Memberwise
-    @frozen public struct Message: Hashable, Sendable {
+    @frozen public struct Message: Hashable {
         public var id: Upstash.QStash.Message.ID
         public var destination: Upstash.QStash.Destination
         public var method: Swift.String

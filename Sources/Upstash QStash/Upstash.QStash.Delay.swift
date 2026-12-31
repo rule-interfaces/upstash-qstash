@@ -2,7 +2,7 @@ public import Cardinal
 public import Upstash
 
 extension Upstash.QStash {
-    @frozen public struct Delay: Hashable, Sendable {
+    @frozen public struct Delay: Hashable {
         public let seconds: Cardinal
 
         public init(seconds: Cardinal) {

@@ -2,7 +2,7 @@ public import JSON
 public import Upstash
 
 extension Upstash.QStash.Message {
-    @frozen public struct ID: RawRepresentable, Hashable, Sendable {
+    @frozen public struct ID: RawRepresentable, Hashable {
         public let rawValue: Swift.String
 
         public init(rawValue: Swift.String) {

@@ -4,7 +4,7 @@ public import Upstash
 
 extension Upstash.QStash.Signature {
     @Coded(nulls: .omitted)
-    @frozen public struct Keys: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Keys: JSON.Coded, Hashable {
         public var current: Upstash.QStash.Signature.Key
         public var next: Upstash.QStash.Signature.Key
 

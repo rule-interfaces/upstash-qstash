@@ -7,7 +7,7 @@ import NIST_FIPS_180
 public import Upstash
 
 extension Upstash.QStash {
-    @frozen public struct Signature: Hashable, Sendable {
+    @frozen public struct Signature: Hashable {
         public let token: Swift.String
 
         public init?(_ claims: IETF.RFC.`7519`.JWT.Claims, key: Upstash.QStash.Signature.Key) {

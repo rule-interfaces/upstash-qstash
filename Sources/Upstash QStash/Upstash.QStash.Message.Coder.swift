@@ -26,3 +26,6 @@ extension Upstash.QStash.Message.Coder: JSON.Coding {
 extension Upstash.QStash.Message: JSON.Coded {
     public static var coder: Upstash.QStash.Message.Coder { Upstash.QStash.Message.Coder() }
 }
+
+extension Upstash.QStash.Message.Coder: Swift.Equatable {}
+extension Upstash.QStash.Message.Coder: Swift.Hashable {}

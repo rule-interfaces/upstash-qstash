@@ -2,7 +2,7 @@ public import JSON
 public import Upstash
 
 extension Upstash.QStash.Signature {
-    @frozen public struct Key: RawRepresentable, Hashable, Sendable {
+    @frozen public struct Key: RawRepresentable, Hashable {
         public let rawValue: Swift.String
 
         public init(rawValue: Swift.String) {

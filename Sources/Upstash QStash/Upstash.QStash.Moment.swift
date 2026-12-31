@@ -2,7 +2,7 @@ public import Time
 public import Upstash
 
 extension Upstash.QStash {
-    @frozen public struct Moment: Hashable, Sendable {
+    @frozen public struct Moment: Hashable {
         public let instant: Time.Instant
 
         public init?(_ instant: Time.Instant) {

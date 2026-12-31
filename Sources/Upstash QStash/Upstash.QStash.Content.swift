@@ -7,7 +7,7 @@ import Serializer
 public import Upstash
 
 extension Upstash.QStash {
-    @frozen public struct Content: Sendable {
+    @frozen public struct Content {
         public init() {}
     }
 }
@@ -43,3 +43,6 @@ extension Upstash.QStash.Content: Parsing, Serializing, Coding {
         buffer.headers.append(field)
     }
 }
+
+extension Upstash.QStash.Content: Swift.Equatable {}
+extension Upstash.QStash.Content: Swift.Hashable {}
