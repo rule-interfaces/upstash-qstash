@@ -6,6 +6,7 @@ import IANA_Media_Types
 import IETF_RFC_9110
 import Interface
 import JSON
+import Standard_Library_Extensions_Test_Support
 import Testing
 import Time
 import Upstash
@@ -106,7 +107,7 @@ struct `Upstash.QStash.API Tests` {
         #expect(try HTTP.Law.reads(call, with: Upstash.QStash.API.router))
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a client over an answer gets what the implementation gives, a refusal with its status included`() async throws {
         let implementation = Upstash.QStash.API(
             messages: Upstash.QStash.Messages(
@@ -148,7 +149,7 @@ struct `Upstash.QStash.API Tests` {
 
     struct Offline: Swift.Error {}
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a client that gets no answer is unreachable, and one that gets no keys cannot read it`() async throws {
         let offline = Upstash.QStash.API(sending: { _ in throw Offline() })
         await #expect(throws: Upstash.QStash.Failure.unreachable) { try await offline.keys.get() }
