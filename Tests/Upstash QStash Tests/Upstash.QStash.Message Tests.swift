@@ -22,9 +22,8 @@ struct `Upstash.QStash.Message Tests` {
     }
 
     static func written(_ message: Upstash.QStash.Message) throws -> String {
-        var buffer: [UInt8] = []
-        try Upstash.QStash.Message.coder.serialize(message, into: &buffer)
-        return String(decoding: buffer, as: UTF8.self)
+        let bytes: [Byte] = try Upstash.QStash.Message.coder.serialize(message)
+        return String(decoding: bytes.map(\.bitPattern), as: UTF8.self)
     }
 
     static let start = #"{"messageId":"msg_1","url":"https://example.com/hook","method":"POST","header":{"X-Customer":["c1","c2"]},"#
