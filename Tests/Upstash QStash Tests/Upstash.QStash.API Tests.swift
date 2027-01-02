@@ -11,11 +11,12 @@ import Testing
 import Time
 import Upstash
 import Upstash_QStash
+import Upstash_QStash_Test_Support
 
 @Suite
 struct `Upstash.QStash.API Tests` {
 
-    static func bytes(_ text: String) -> [Byte] { Array(text.utf8).map { Byte(bitPattern: $0) } }
+    static func bytes(_ text: String) -> [Byte] { [Byte](utf8: text) }
 
     static func field(_ name: String, _ value: String) -> HTTP.Field {
         HTTP.Field(name: .init(unchecked: name), value: .init(unchecked: value))
@@ -51,6 +52,13 @@ struct `Upstash.QStash.API Tests` {
             body: bytes(#"{"hello":"world"}"#)
         )
     )
+
+    @Test
+    func `the API and each of its parts read back the calls they print`() throws {
+        #expect(try Upstash.QStash.API.Laws.reads(Self.call))
+        #expect(try Upstash.QStash.Messages.Laws.reads(.get(id: "msg_1")))
+        #expect(try Upstash.QStash.Keys.Laws.reads(.get()))
+    }
 
     @Test
     func `a publish as the SDK prints it is read as one call`() throws {
@@ -141,7 +149,7 @@ struct `Upstash.QStash.API Tests` {
         #expect(response.status == .ok)
         #expect(response.content == Self.bytes(#"{"messageId":"msg_1"}"#))
         let got = await Upstash.QStash.API.served(implementation)(try Upstash.QStash.API.router.request(for: .messages(.get(id: "msg_1"))))
-        let text = String(decoding: (got.content ?? []).map(\.bitPattern), as: UTF8.self)
+        let text = String(decoding: got.content ?? [], as: UTF8.self)
         #expect(text.contains(#""messageId":"msg_1""#))
         #expect(text.contains(#""url":"https://example.com/hook""#))
         #expect(text.contains(#""maxRetries":3"#))

@@ -12,7 +12,8 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Upstash QStash", targets: ["Upstash QStash"])
+        .library(name: "Upstash QStash", targets: ["Upstash QStash"]),
+        .library(name: "Upstash QStash Test Support", targets: ["Upstash QStash Test Support"]),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/upstash-publications", branch: "main"),
@@ -68,10 +69,21 @@ let package = Package(
                 .product(name: "Product Macro", package: "product"),
             ]
         ),
+        .target(
+            name: "Upstash QStash Test Support",
+            dependencies: [
+                .target(name: "Upstash QStash"),
+                .product(name: "Upstash", package: "upstash-publications"),
+                .product(name: "HTTP", package: "http"),
+                .product(name: "HTTP Router", package: "http-router"),
+                .product(name: "HTTP Router Interface", package: "http-router"),
+            ]
+        ),
         .testTarget(
             name: "Upstash QStash Tests",
             dependencies: [
                 .target(name: "Upstash QStash"),
+                .target(name: "Upstash QStash Test Support"),
                 .product(name: "Upstash", package: "upstash-publications"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "HTTP", package: "http"),
